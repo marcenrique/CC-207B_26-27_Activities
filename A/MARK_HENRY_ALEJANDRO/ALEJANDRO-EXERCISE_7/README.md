@@ -4,27 +4,25 @@ My Profile now has a **Shelf** destination with three tabs. **My Picks** reads y
 
 ## Set up Strapi
 
-1. Start the Strapi 5 backend from your Unit 7 assignment in development mode with `npm run develop`. Open `http://localhost:1337/admin`.
-2. In **Content-Type Builder**, create a collection type named **Pick** with **Draft & Publish** enabled. Use the plural API ID `picks`. Add the fields below and save.
+The [Unit 7 Assignment backend](../ALEJANDRO-ASSIGNMENT_7/strapi) also serves this exercise. From the exercise folder, start it in a separate terminal.
 
-   | Field | Strapi type |
-   | --- | --- |
-   | `title` | Text, short |
-   | `kind` | Enumeration with `book` and `movie` |
-   | `externalId` | Text, short |
-   | `note` | Text, long |
+```powershell
+cd ../ALEJANDRO-ASSIGNMENT_7/strapi
+npm ci
+node setup-env.cjs
+npm run develop
+```
 
-3. In **Settings → Users & Permissions plugin → Roles → Public → Pick**, enable `find` and save. The app reads only the collection endpoint. After you publish an entry, `http://localhost:1337/api/picks` should return it in the `data` array.
-4. In **Content Manager → Pick**, create and **publish** two books and two movies. Copy their IDs from search results and write a short note in your own words about why you recommend each one.
+The first startup seeds and publishes the four picks below. The seed skips any existing pick with the same kind and external ID. The app reads published entries from `http://localhost:1337/api/picks`.
 
-   | Title to search | Kind | Example external ID |
-   | --- | --- | --- |
-   | The Hobbit | `book` | `OL27482W` |
-   | Pride and Prejudice | `book` | `OL66554W` |
-   | Interstellar | `movie` | `tt0816692` |
-   | Inception | `movie` | `tt1375666` |
+| Title | Kind | External ID |
+| --- | --- | --- |
+| The Hobbit | `book` | `OL27482W` |
+| Pride and Prejudice | `book` | `OL66554W` |
+| Beetlejuice (1988) | `movie` | `tt0094721` |
+| Interstellar | `movie` | `tt0816692` |
 
-[Strapi REST API documentation](https://docs.strapi.io/cms/api/rest)
+To edit or add recommendations, open `http://localhost:1337/admin` and go to **Content Manager → Pick**. Each record has a title, kind, external ID, and recommendation note. Publish your changes, then refresh **My Picks**.
 
 ## Run the app
 
